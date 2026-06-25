@@ -1,0 +1,251 @@
+.pricing-section {
+    position: relative;
+    background-color: #0a0a0a;
+    padding: 5rem 1.25rem;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.pricing-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#f9731606 1px, transparent 1px),
+        linear-gradient(90deg, #f9731606 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pricing-glow {
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #f9731618 0%, transparent 70%);
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Header */
+.pricing-header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 3rem;
+}
+
+.pricing-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f97316;
+    margin-bottom: 10px;
+}
+
+.pricing-bar {
+    width: 40px;
+    height: 3px;
+    background: #f97316;
+    border-radius: 4px;
+    margin: 0 auto 14px;
+}
+
+.pricing-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.pricing-accent {
+    color: #f97316;
+}
+
+.pricing-subtitle {
+    font-size: 0.95rem;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* Grid */
+.pricing-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Card */
+.pricing-card {
+    position: relative;
+    background: #111111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(249,115,22,0.35);
+}
+
+.pricing-card--hot {
+    border: 1.5px solid #f97316;
+    box-shadow: 0 0 25px rgba(249,115,22,0.08);
+}
+
+.pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f97316;
+    color: #0a0a0a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+}
+
+/* Card Content */
+.pc-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f97316;
+    margin-bottom: 6px;
+}
+
+.pc-desc {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.pc-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.pc-currency {
+    font-size: 18px;
+    color: white;
+}
+
+.pc-currency--accent {
+    color: #f97316;
+}
+
+.pc-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: white;
+    line-height: 1;
+}
+
+.pc-amount--accent {
+    color: #f97316;
+}
+
+.pc-period {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.pc-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 1rem 0;
+}
+
+/* Features */
+.pc-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    margin-bottom: 2rem;
+}
+
+.pc-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.pc-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pc-check-svg {
+    width: 10px;
+    height: 10px;
+    stroke: #f97316;
+    fill: none;
+    stroke-width: 2.5;
+}
+
+/* CTA */
+.pc-cta {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.pc-cta--outline {
+    background: transparent;
+    color: #f97316;
+    border: 1px solid rgba(249,115,22,0.35);
+}
+
+.pc-cta--outline:hover {
+    background: rgba(249,115,22,0.08);
+}
+
+.pc-cta--solid {
+    background: #f97316;
+    color: #0a0a0a;
+    border: none;
+}
+
+.pc-cta--solid:hover {
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+}

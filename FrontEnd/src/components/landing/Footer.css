@@ -1,0 +1,28 @@
+.footer {
+    background: #0a0a0a;
+    border-top: 1px solid rgba(249, 115, 22, 0.08);
+    padding: 2rem 1.5rem;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.footer-logo span {
+    color: #f97316;
+}
+
+.footer-text {
+    color: #6b7280;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,421 @@
+/* ══════════════════════════════
+   FILE UPLOAD COMPONENT — GOLD THEME
+══════════════════════════════ */
+
+.fu-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Left column ── */
+.fu-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Drop zone ── */
+.fu-dropzone {
+  border: 1.5px dashed #d1d5db;
+  border-radius: 14px;
+  padding: 44px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.fu-dropzone:hover,
+.fu-dropzone.dragging {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.03);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.06);
+}
+
+.fu-dropzone-icon {
+  color: #7c3aed;
+  opacity: 0.75;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+}
+
+.fu-dropzone-icon.active {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+.fu-dropzone-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.fu-dropzone-hint {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ── Queue card ── */
+.fu-queue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fu-queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fu-queue-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.fu-queue-count {
+  color: var(--gold);
+  margin-left: 6px;
+}
+
+.fu-clear-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  background: transparent;
+  border: 0.5px solid var(--border-gold);
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.15s;
+}
+
+.fu-clear-btn:hover {
+  color: var(--text);
+  background: var(--hover-bg);
+  border-color: rgba(212, 160, 23, 0.5);
+}
+
+/* ── Queue list ── */
+.fu-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fu-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fu-item-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.fu-item-info { min-width: 0; }
+
+.fu-item-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+.fu-item-size {
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 1px;
+}
+
+.fu-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Remove button ── */
+.fu-remove-btn {
+  background: var(--surface2);
+  border: 0.5px solid var(--border-gold);
+  border-radius: 5px;
+  padding: 4px 5px;
+  cursor: pointer;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  transition: all 0.15s;
+}
+
+.fu-remove-btn:hover {
+  background: rgba(226, 75, 74, 0.1);
+  border-color: rgba(226, 75, 74, 0.3);
+  color: #e24b4a;
+}
+
+/* ── Progress bar ── */
+.fu-progress-track {
+  height: 4px;
+  background: rgba(212, 160, 23, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fu-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  transition: width 0.2s ease;
+  box-shadow: 0 0 6px rgba(212, 160, 23, 0.4);
+}
+
+.fu-progress-fill.done {
+  background: var(--green);
+  box-shadow: 0 0 6px rgba(76, 175, 121, 0.4);
+}
+
+/* ── Error message ── */
+.fu-error-msg {
+  font-size: 11px;
+  color: #e24b4a;
+  padding: 4px 8px;
+  background: rgba(226, 75, 74, 0.07);
+  border-radius: 5px;
+  border: 0.5px solid rgba(226, 75, 74, 0.2);
+}
+
+/* ── Status badges ── */
+.fu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fu-badge.idle      { background: rgba(160,144,112,0.1); color: var(--text2); border: 0.5px solid var(--border-gold); }
+.fu-badge.uploading { background: rgba(212,160,23,0.1);  color: var(--gold);  border: 0.5px solid rgba(212,160,23,0.3); }
+.fu-badge.done      { background: rgba(76,175,121,0.1);  color: var(--green); border: 0.5px solid rgba(76,175,121,0.3); }
+.fu-badge.error     { background: rgba(226,75,74,0.1);   color: #e24b4a;      border: 0.5px solid rgba(226,75,74,0.3); }
+
+/* ── Spin ── */
+@keyframes fu-spin { to { transform: rotate(360deg); } }
+.fu-spin { animation: fu-spin 0.7s linear infinite; }
+
+/* ── Right column ── */
+.fu-right { position: sticky; top: 90px; }
+
+.fu-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fu-settings-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ── Visibility ── */
+.fu-vis-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.fu-vis-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  background: var(--surface2);
+  color: var(--text2);
+  border: 0.5px solid var(--border-gold);
+  transition: all 0.15s;
+}
+
+.fu-vis-btn:hover { color: var(--text); border-color: rgba(212,160,23,0.45); }
+
+.fu-vis-btn.active {
+  background: var(--gold);
+  color: #0a0906;
+  border-color: var(--gold);
+  box-shadow: 0 2px 10px rgba(212,160,23,0.3);
+}
+
+.fu-vis-hint {
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 7px;
+}
+
+/* ── Stats ── */
+.fu-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fu-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── No credits ── */
+.fu-no-credits {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e24b4a;
+  background: rgba(226,75,74,0.07);
+  border: 0.5px solid rgba(226,75,74,0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════
+   SUCCESS POPUP
+══════════════════════════════ */
+.fu-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  padding: 20px;
+  animation: fu-fade-in 0.2s ease;
+}
+
+@keyframes fu-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fu-popup {
+  background: #ffffff;
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(212, 160, 23, 0.08);
+  animation: fu-pop-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fu-pop-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fu-popup-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+  border: 1.5px solid rgba(212, 160, 23, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D4A017;
+  box-shadow: 0 0 24px rgba(212, 160, 23, 0.2);
+}
+
+.fu-popup-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.4px;
+}
+
+.fu-popup-sub {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.fu-popup-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 11px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  background: #D4A017;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(212, 160, 23, 0.4);
+  transition: all 0.15s;
+}
+
+.fu-popup-btn:hover {
+  background: #b8860b;
+  box-shadow: 0 6px 20px rgba(212, 160, 23, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .fu-layout {
+    grid-template-columns: 1fr;
+  }
+  .fu-right { position: static; }
+  .fu-item-name { max-width: 200px; }
+}

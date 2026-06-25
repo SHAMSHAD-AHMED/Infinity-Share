@@ -1,0 +1,88 @@
+/* =========================
+   ORANGE BLACK NAVBAR
+========================= */
+
+.navbar {
+  height: 70px;
+  background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+  border-bottom: 1px solid rgba(249,115,22,0.08);
+
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.45);
+}
+
+/* orange glow line */
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(249,115,22,0.5),
+    transparent
+  );
+}
+
+/* TITLE */
+
+.navbar-title {
+  flex: 1;
+
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+
+  color: #ffffff;
+}
+
+/* ACTIONS */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* USER AVATAR WRAPPER */
+
+.navbar-user {
+  padding: 4px;
+  border-radius: 999px;
+
+  background: rgba(249,115,22,0.08);
+  border: 1px solid rgba(249,115,22,0.15);
+
+  box-shadow:
+    0 0 12px rgba(249,115,22,0.12);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-title {
+    font-size: 15px;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,149 @@
+.il-wrapper {
+  position: relative;
+  min-height: 100vh;
+  background: #050505;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.il-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.il-radial {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at top,
+    rgba(249,115,22,0.12),
+    transparent 65%
+  );
+}
+
+.il-stage {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.il-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(249,115,22,0.25);
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #f97316;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+}
+
+.il-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f97316;
+  animation: blink 1.5s infinite;
+}
+
+.il-svg-wrap {
+  margin-bottom: 2rem;
+  animation: fadeUp 1s ease;
+}
+
+.il-brand {
+  font-size: 4.2rem;
+  font-weight: 800;
+}
+
+.il-brand-white {
+  color: white;
+}
+
+.il-brand-orange {
+  color: #f97316;
+}
+
+.il-divider {
+  width: 90px;
+  height: 3px;
+  background: #f97316;
+  margin: 1rem auto;
+}
+
+.il-tagline {
+  color: #9ca3af;
+  letter-spacing: 4px;
+  margin-bottom: 2rem;
+}
+
+.il-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.il-btn-primary,
+.il-btn-secondary {
+  padding: 14px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.il-btn-primary {
+  background: #f97316;
+  border: none;
+  color: white;
+}
+
+.il-btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(249,115,22,0.4);
+  color: #f97316;
+}
+
+.il-btn-primary:hover,
+.il-btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .il-brand {
+    font-size: 2.8rem;
+  }
+
+  .il-svg-wrap svg {
+    width: 250px;
+    height: auto;
+  }
+
+  .il-actions {
+    flex-direction: column;
+  }
+}

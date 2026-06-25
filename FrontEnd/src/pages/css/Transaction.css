@@ -1,0 +1,24 @@
+/* ── Transaction page ── */
+.transaction-credit-positive {
+  color: #4caf79;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.transaction-credit-negative {
+  color: #e24b4a;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.transaction-credit-neutral {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.transaction-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #6b7280;
+}

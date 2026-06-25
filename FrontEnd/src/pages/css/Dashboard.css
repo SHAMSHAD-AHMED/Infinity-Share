@@ -1,0 +1,464 @@
+/* ══════════════════════════════
+   DASHBOARD — MY DRIVE
+══════════════════════════════ */
+
+/* ── Page header ── */
+.db-page-header {
+  margin-bottom: 24px;
+}
+
+.db-page-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+.db-page-sub {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* ══ TWO-COLUMN LAYOUT ══ */
+.db-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* ── Section label row ── */
+.db-section-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.db-credits-pill {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* ══ LEFT COLUMN ══ */
+.db-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Drop zone ── */
+.db-dropzone {
+  border: 1.5px dashed #d1d5db;
+  border-radius: 14px;
+  padding: 44px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.db-dropzone:hover,
+.db-dropzone.dragging {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.03);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.06);
+}
+
+.db-dropzone-icon {
+  color: #7c3aed;
+  opacity: 0.75;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+}
+
+.db-dropzone-icon.active {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+.db-dropzone-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.db-dropzone-hint {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ── Queue ── */
+.db-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.db-queue-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  letter-spacing: 0.2px;
+}
+
+.db-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.db-queue-item {
+  background: #ffffff;
+  border: 0.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.db-queue-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-queue-file-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.db-queue-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-queue-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-queue-size {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.db-queue-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.db-queue-remove {
+  background: transparent;
+  border: none;
+  padding: 3px;
+  cursor: pointer;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.db-queue-remove:hover {
+  color: #e24b4a;
+  background: rgba(226, 75, 74, 0.08);
+}
+
+.db-queue-error {
+  font-size: 11px;
+  color: #e24b4a;
+  padding: 3px 8px;
+  background: rgba(226, 75, 74, 0.06);
+  border-radius: 5px;
+}
+
+/* ── Progress bar ── */
+.db-progress-track {
+  height: 3px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.db-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #7c3aed;
+  transition: width 0.2s ease;
+}
+
+.db-progress-fill.done {
+  background: #22c55e;
+}
+
+/* ── Status badges ── */
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.db-badge.uploading { background: rgba(124,58,237,0.1); color: #7c3aed; border: 0.5px solid rgba(124,58,237,0.25); }
+.db-badge.done      { background: rgba(34,197,94,0.1);  color: #22c55e; border: 0.5px solid rgba(34,197,94,0.25); }
+.db-badge.error     { background: rgba(226,75,74,0.1);  color: #e24b4a; border: 0.5px solid rgba(226,75,74,0.25); }
+
+/* ── Upload button ── */
+.db-upload-btn {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+}
+
+.db-upload-btn:hover:not(:disabled) {
+  background: #6d28d9;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+  transform: translateY(-1px);
+}
+
+.db-upload-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── No credits warning ── */
+.db-no-credits {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e24b4a;
+  background: rgba(226, 75, 74, 0.06);
+  border: 0.5px solid rgba(226, 75, 74, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+/* ══ RIGHT COLUMN ══ */
+.db-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Table wrapper ── */
+.db-table-wrap {
+  background: #ffffff;
+  border: 0.5px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.db-table thead tr {
+  border-bottom: 0.5px solid #f3f4f6;
+}
+
+.db-table thead th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.db-tbl-row {
+  border-bottom: 0.5px solid #f9fafb;
+  transition: background 0.1s;
+}
+
+.db-tbl-row:last-child {
+  border-bottom: none;
+}
+
+.db-tbl-row:hover {
+  background: #fafafa;
+}
+
+.db-tbl-row td {
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+/* ── Name cell ── */
+.db-tbl-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.db-tbl-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.db-tbl-name {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+/* ── Regular cells ── */
+.db-tbl-cell {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+/* ── Sharing badge ── */
+.db-sharing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.db-sharing-badge:hover {
+  color: #374151;
+}
+
+.db-sharing-badge.public {
+  color: #22c55e;
+}
+
+/* ── Loading / empty rows ── */
+.db-tbl-loading,
+.db-tbl-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.db-tbl-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ── Success popup ── */
+.db-popup {
+  background: #ffffff;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+  animation: db-pop-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes db-pop-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.db-popup-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.08);
+  border: 1.5px solid rgba(124, 58, 237, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c3aed;
+}
+
+.db-popup-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.3px;
+}
+
+.db-popup-sub {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ── Spin ── */
+@keyframes db-spin { to { transform: rotate(360deg); } }
+.db-spin-icon { animation: db-spin 0.7s linear infinite; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .db-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .db-tbl-name {
+    max-width: 130px;
+  }
+}

@@ -1,0 +1,46 @@
+/* ── Subscription page ── */
+
+/* Current plan banner */
+.subscription-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.subscription-banner-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f97316;
+}
+
+.subscription-banner-sub {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Billing toggle wrapper */
+.subscription-billing-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+/* Billing history */
+.subscription-billing-history {
+  margin-top: 24px;
+}
+
+.subscription-billing-history-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.subscription-empty {
+  padding: 24px 20px;
+}
